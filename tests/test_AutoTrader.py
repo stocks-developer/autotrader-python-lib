@@ -9,14 +9,16 @@ from com.dakshata.autotrader.api.AutoTrader import AutoTrader
 #       Note: Write the name of the desired test case
 class TestAutoTrader(unittest.TestCase):
     
-    __TEST_SERVER = 'http://localhost:9017'
+    __API_KEY = '<your-api-key>'
+
+    # Your own account (the pseudo account name you see in AutoTrader Web)
+    ACCOUNT = 'MY_ACCOUNT'
     
     __API = None
 
     @classmethod
     def setUpClass(cls):
-        TestAutoTrader.__API = AutoTrader.create_instance('b25f5e2f-93cb-430e-a81d-f960a490034f', TestAutoTrader.__TEST_SERVER)
-        #TestAutoTrader.__API = AutoTrader.create_instance('<api-key>', AutoTrader.SERVER_URL)
+        TestAutoTrader.__API = AutoTrader.create_instance(TestAutoTrader.__API_KEY, AutoTrader.SERVER_URL)
         
     def printMargins(self, margins):
         for o in margins:
@@ -73,7 +75,7 @@ class TestAutoTrader(unittest.TestCase):
         Test placing a regular order.
         """
         response = TestAutoTrader.__API.place_regular_order( \
-            '159401', 'NSE', 'WIPRO', 'BUY', 'LIMIT', 'INTRADAY', 1, 330.35, 0.0)
+            TestAutoTrader.ACCOUNT, 'NSE', 'WIPRO', 'BUY', 'LIMIT', 'INTRADAY', 1, 330.35, 0.0)
         
         # print(response)
         
@@ -86,7 +88,7 @@ class TestAutoTrader(unittest.TestCase):
         Test placing a bracket order.
         """
         response = TestAutoTrader.__API.place_bracket_order( \
-            '159401', 'NSE', 'WIPRO', 'SELL', 'LIMIT', 1, 326.35, 0.0, 1, 1, 0)
+            TestAutoTrader.ACCOUNT, 'NSE', 'WIPRO', 'SELL', 'LIMIT', 1, 326.35, 0.0, 1, 1, 0)
         
         # print(response)
         
@@ -99,7 +101,7 @@ class TestAutoTrader(unittest.TestCase):
         Test placing a cover order.
         """
         response = TestAutoTrader.__API.place_cover_order( \
-            '159401', 'NSE', 'SBIN', 'SELL', 'LIMIT', 1, 188.15, 190.0)
+            TestAutoTrader.ACCOUNT, 'NSE', 'SBIN', 'SELL', 'LIMIT', 1, 188.15, 190.0)
         
         # print(response)
         
@@ -112,7 +114,7 @@ class TestAutoTrader(unittest.TestCase):
         Test placing an advanced order.
         """
         response = TestAutoTrader.__API.place_advanced_order( \
-            'REGULAR', '159401', 'NSE', 'SBIN', 'SELL', 'LIMIT', 'INTRADAY', \
+            'REGULAR', TestAutoTrader.ACCOUNT, 'NSE', 'SBIN', 'SELL', 'LIMIT', 'INTRADAY', \
             1, 410.35, 0.0, 0.0, 0.0, 0.0, 0, 'DAY', False, '', '', '')
         
         # print(response)
@@ -125,7 +127,7 @@ class TestAutoTrader(unittest.TestCase):
         """
         Test cancel order.
         """        
-        response = TestAutoTrader.__API.cancel_order_by_platform_id('159401', '201026000614309')
+        response = TestAutoTrader.__API.cancel_order_by_platform_id(TestAutoTrader.ACCOUNT, '201026000614309')
         
         # print(response)
         
@@ -136,7 +138,7 @@ class TestAutoTrader(unittest.TestCase):
         """
         Test exit BO or CO order.
         """        
-        response = TestAutoTrader.__API.cancel_child_orders_by_platform_id('159401', '201007000448051')
+        response = TestAutoTrader.__API.cancel_child_orders_by_platform_id(TestAutoTrader.ACCOUNT, '201007000448051')
         
         # print(response)
         
@@ -147,7 +149,7 @@ class TestAutoTrader(unittest.TestCase):
         """
         Test cancel all order.
         """        
-        response = TestAutoTrader.__API.cancel_all_orders('159401')
+        response = TestAutoTrader.__API.cancel_all_orders(TestAutoTrader.ACCOUNT)
         
         # print(response)
         
@@ -158,10 +160,10 @@ class TestAutoTrader(unittest.TestCase):
         """
         Test modify order.
         """        
-        response = TestAutoTrader.__API.modify_order_by_platform_id('159401', '201007000443194', price=325.9)
-        # response = TestAutoTrader.__API.modify_order_by_platform_id('159401', '201007000443194', quantity=2)
-        # response = TestAutoTrader.__API.modify_order_by_platform_id('159401', '201007000443194', trigger_price=322)
-        # response = TestAutoTrader.__API.modify_order_by_platform_id('159401', '201007000443194', order_type='MARKET')
+        response = TestAutoTrader.__API.modify_order_by_platform_id(TestAutoTrader.ACCOUNT, '201007000443194', price=325.9)
+        # response = TestAutoTrader.__API.modify_order_by_platform_id(TestAutoTrader.ACCOUNT, '201007000443194', quantity=2)
+        # response = TestAutoTrader.__API.modify_order_by_platform_id(TestAutoTrader.ACCOUNT, '201007000443194', trigger_price=322)
+        # response = TestAutoTrader.__API.modify_order_by_platform_id(TestAutoTrader.ACCOUNT, '201007000443194', order_type='MARKET')
         
         # print(response)
         
@@ -172,7 +174,7 @@ class TestAutoTrader(unittest.TestCase):
         """
         Test square-off position.
         """        
-        response = TestAutoTrader.__API.square_off_position('159401', 'DAY', 'MIS', 'NSE', 'WIPRO')
+        response = TestAutoTrader.__API.square_off_position(TestAutoTrader.ACCOUNT, 'DAY', 'MIS', 'NSE', 'WIPRO')
         
         # print(response)
         
@@ -184,7 +186,7 @@ class TestAutoTrader(unittest.TestCase):
         """
         Test square-off portfolio.
         """        
-        response = TestAutoTrader.__API.square_off_portfolio('159401', 'DAY')
+        response = TestAutoTrader.__API.square_off_portfolio(TestAutoTrader.ACCOUNT, 'DAY')
         
         print(response)
         
@@ -195,7 +197,7 @@ class TestAutoTrader(unittest.TestCase):
         """
         Test reading margins data.
         """        
-        response = TestAutoTrader.__API.read_platform_margins('159401')
+        response = TestAutoTrader.__API.read_platform_margins(TestAutoTrader.ACCOUNT)
         
         # print(response)
         
@@ -210,7 +212,7 @@ class TestAutoTrader(unittest.TestCase):
         """
         Test reading orders data.
         """        
-        response = TestAutoTrader.__API.read_platform_orders('159401')
+        response = TestAutoTrader.__API.read_platform_orders(TestAutoTrader.ACCOUNT)
         
         # print(response)
         
@@ -226,7 +228,7 @@ class TestAutoTrader(unittest.TestCase):
         """
         Test reading positions data.
         """        
-        response = TestAutoTrader.__API.read_platform_positions('159401')
+        response = TestAutoTrader.__API.read_platform_positions(TestAutoTrader.ACCOUNT)
         
         # print(response)
         
@@ -242,7 +244,7 @@ class TestAutoTrader(unittest.TestCase):
         """
         Test reading holdings data.
         """        
-        response = TestAutoTrader.__API.read_platform_holdings('159401')
+        response = TestAutoTrader.__API.read_platform_holdings(TestAutoTrader.ACCOUNT)
         
         # print(response)
         
